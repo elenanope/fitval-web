@@ -2,6 +2,10 @@
 
 Web del gimnasio FitVal hecha con React + TypeScript + Vite. Los socios ven los planes y el horario de clases, y el personal crea y borra clases desde su panel.
 
+**Web publicada:** https://fitval-elenanope.netlify.app (conectada con la API de Render: https://api-fitval-elenanope.onrender.com/api/v1)
+
+> La API está en el plan gratis de Render: si lleva un rato sin uso, la primera carga puede tardar hasta un minuto.
+
 Tecnologías: React, React Router, Redux Toolkit + RTK Query, React Hook Form + Zod, CSS Modules y Vitest + Testing Library.
 
 ## Cómo arrancarla
