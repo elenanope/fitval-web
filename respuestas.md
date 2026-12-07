@@ -11,3 +11,6 @@ Al recargar, el texto sigue en el buscador porque está guardado en la URL. Al i
 
 ## Pregunta 4: 
 La segunda vez no sale ninguna petición. RTK Query guarda cada respuesta en caché según el texto buscado ("s", "sp"...).
+
+## Pregunta 5
+Después de recargar sí sigo dentro. En localStorage se encuentra el token guardado, pero no le serviría a una API de verdad porque es un texto inventado y sin firma: cualquiera podría escribir `token-fake-1` y hacerse pasar por staff.
