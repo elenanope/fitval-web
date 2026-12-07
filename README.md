@@ -1,32 +1,66 @@
-# React + TypeScript + Vite
+# FitVal web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web del gimnasio FitVal hecha con React + TypeScript + Vite. Los socios ven los planes y el horario de clases, y el personal crea y borra clases desde su panel.
 
-Currently, two official plugins are available:
+Tecnologías: React, React Router, Redux Toolkit + RTK Query, React Hook Form + Zod, CSS Modules y Vitest + Testing Library.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cómo arrancarla
 
-## React Compiler
+Necesitas Node.js 24.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env   # VITE_API_URL=http://localhost:3001
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Después, en dos terminales:
+
+```bash
+npm run api   # json-server con los datos de db.json, en http://localhost:3001
+npm run dev   # la web, en http://localhost:5173
+```
+
+Si `db.json` se llena de pruebas, cópiale encima `db.initial.json`.
+
+Usuarios de prueba:
+
+| Correo | Contraseña | Rol |
+| --- | --- | --- |
+| staff@fitval.es | staff1234 | staff |
+| lucia@gym.com | lucia1234 | socia |
+
+## Otros comandos
+
+```bash
+npm run lint      # oxlint
+npm run build     # comprueba los tipos y genera dist/
+npx vitest run    # pasa los tests una vez
+```
+
+## Páginas
+
+### Planes (`/`)
+
+![Planes](docs/screenshots/plans.png)
+
+### Horario buscando yoga (`/classes?activity=yoga`)
+
+![Horario con yoga](docs/screenshots/classes-yoga.png)
+
+### Detalle de una clase (`/classes/:id`)
+
+![Detalle de una clase](docs/screenshots/class-detail.png)
+
+### Entrar (`/login`)
+
+![Login](docs/screenshots/login.png)
+
+### Crear cuenta (`/register`)
+
+![Registro](docs/screenshots/register.png)
+
+### Panel del personal (`/staff`, solo staff)
+
+![Panel del personal](docs/screenshots/staff-1.png)
+
+![Panel del personal: lista de clases](docs/screenshots/staff-2.png)
